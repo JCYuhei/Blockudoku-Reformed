@@ -190,11 +190,16 @@ public class Controller extends MouseAdapter {
     public static void main(String[] args) {
         JFrame frame = new JFrame();
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
+        
         int mode = JOptionPane.showOptionDialog(null, "Select game mode:", "Blocks Puzzle",
             JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null,
             new String[]{"Human Mode", "AI Mode", "Timed Mode"}, "Human Mode"
         );
+
+        if (mode == JOptionPane.CLOSED_OPTION) {
+            System.exit(0);   // or simply return; if appropriate
+        }
+
         boolean aiMode = false;
         boolean timedMode = false;
         switch(mode) {
